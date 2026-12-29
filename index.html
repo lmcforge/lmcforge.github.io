@@ -1,40 +1,263 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LMCForge develops SnapShrink, a private on-device image toolbox for compression, cropping, and watermarks.">
-  <title>LMCForge · SnapShrink</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMC Forge - Private Mobile Utilities & Indie Games</title>
+  <meta name="description" content="LMC Forge builds private, lightweight, and offline-first mobile apps and indie games for Android.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --ink:#132238; --muted:#526079; --line:#dce5ef; --teal:#0f766e; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#f5f8fb; color:var(--ink); font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    main { width:min(760px,calc(100% - 32px)); margin:48px auto; }
-    .brand { color:var(--teal); font-size:18px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-    section { margin-top:18px; padding:clamp(28px,6vw,52px); background:#fff; border:1px solid var(--line); border-radius:24px; }
-    h1 { margin:0 0 12px; font-size:clamp(38px,8vw,64px); line-height:1.1; }
-    p { color:var(--muted); }
-    .tagline { color:var(--ink); font-size:20px; font-weight:650; }
-    nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-    a { color:var(--teal); font-weight:700; text-decoration:none; }
-    nav a { padding:10px 16px; border:1px solid var(--line); border-radius:12px; overflow-wrap:anywhere; }
-    nav a:hover { background:#effcf9; }
-    footer { margin-top:20px; color:var(--muted); text-align:center; font-size:14px; }
+    :root {
+      --bg: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-snap: #0ea5e9;
+      --accent-snap-glow: rgba(14, 165, 233, 0.25);
+      --accent-halo: #2f8fa0;
+      --accent-halo-glow: rgba(47, 143, 160, 0.28);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 32px;
+    }
+    header {
+      text-align: center;
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.24);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      color: var(--text-sub);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      width: 100%;
+      max-width: 860px;
+      margin-bottom: 56px;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-snap:hover { border-color: var(--accent-snap); box-shadow: 0 12px 36px var(--accent-snap-glow); }
+    .card-halo:hover { border-color: var(--accent-halo); box-shadow: 0 12px 36px var(--accent-halo-glow); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      background: transparent;
+    }
+    .app-icon-circle {
+      border-radius: 50%;
+    }
+    .app-title h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 4px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-live { background: #10b981; color: #fff; }
+    .badge-soon { background: #f59e0b; color: #0f172a; }
+    .card-desc {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .feature-list {
+      list-style: none;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-list li {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-list li::before {
+      content: "✓";
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    .card-halo .feature-list li::before { color: #5eead4; }
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .btn-play {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+    .btn-play:hover { background: #0369a1; }
+    .btn-disabled {
+      background: #334155;
+      color: #94a3b8;
+      cursor: default;
+    }
+    .btn-privacy {
+      text-align: center;
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s ease;
+    }
+    .btn-privacy:hover { color: #f8fafc; text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.82rem;
+      line-height: 1.8;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      width: 100%;
+      max-width: 860px;
+      padding-top: 24px;
+    }
+    footer a { color: #94a3b8; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #cbd5e1; text-decoration: underline; }
   </style>
 </head>
 <body>
-<main>
-  <div class="brand">LMCForge</div>
-  <section>
-    <h1>SnapShrink</h1>
-    <p class="tagline">Private, local image tools for everyday use.</p>
-    <p>SnapShrink is an Android toolbox for image compression, precise cropping, and custom watermarks. Photos are processed on your device, with batch tools, target-size compression, and privacy-friendly metadata removal.</p>
-    <nav aria-label="SnapShrink links">
-      <a href="privacy_policy.html">Privacy Policy</a>
-      <a href="mailto:fmc12301941@outlook.com">fmc12301941@outlook.com</a>
-    </nav>
-  </section>
-  <footer>Developed by LMCForge</footer>
-</main>
+
+  <header>
+    <div class="brand-tag">LMC Forge Studio</div>
+    <h1>Lightweight Tools &amp; Mindful Games</h1>
+    <p>Crafting private, on-device mobile utilities and calm puzzle experiences for Android.</p>
+  </header>
+
+  <main class="grid">
+    <!-- SnapShrink Card -->
+    <div class="card card-snap">
+      <div>
+        <div class="card-top">
+          <img src="assets/snapshrink_icon.png" alt="SnapShrink Icon" class="app-icon">
+          <div class="app-title">
+            <h2>SnapShrink</h2>
+            <span class="badge badge-live">Live on Google Play</span>
+          </div>
+        </div>
+        <p class="card-desc">100% offline, on-device image compression and document privacy toolbox. Your photos never leave your phone.</p>
+        <ul class="feature-list">
+          <li>Shrink MB to exact KB presets (20KB, 50KB, 100KB)</li>
+          <li>One-tap strip EXIF &amp; GPS metadata</li>
+          <li>Corner or full-tile anti-leak watermarks</li>
+          <li>Batch process up to 30 photos locally</li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.lmcforge.snapshrink" target="_blank" rel="noopener" class="btn-play">
+          Get on Google Play
+        </a>
+        <a href="privacy_policy.html" class="btn-privacy">Privacy Policy</a>
+      </div>
+    </div>
+
+    <!-- ArrowHalo Card -->
+    <div class="card card-halo">
+      <div>
+        <div class="card-top">
+          <img src="assets/arrowhalo_icon.png" alt="ArrowHalo Icon" class="app-icon app-icon-circle">
+          <div class="app-title">
+            <h2>ArrowHalo</h2>
+            <span class="badge badge-soon">Coming Soon</span>
+          </div>
+        </div>
+        <p class="card-desc">Calm minimalist arrow-path untangling puzzle with warm cream tones, gentle haptics, and clean layered logic.</p>
+        <ul class="feature-list">
+          <li>Warm cream aesthetic &amp; soothing Morandi palette</li>
+          <li>Classic &amp; Zen untangling game modes</li>
+          <li>Procedurally generated layered puzzles</li>
+          <li>Zero mid-game banner ads</li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <span class="btn-play btn-disabled">Coming Soon on Google Play</span>
+        <a href="arrowhalo_privacy.html" class="btn-privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 LMC Forge. All rights reserved.</p>
+    <p>
+      <a href="app-ads.txt">app-ads.txt</a> &bull;
+      <a href="mailto:fmc12301941@outlook.com">Developer Support</a>
+    </p>
+  </footer>
+
 </body>
 </html>
